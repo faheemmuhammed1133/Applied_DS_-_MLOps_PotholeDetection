@@ -1,0 +1,22 @@
+{
+  "model": "YOLO11n",
+  "initialization": "pretrained Ultralytics checkpoint: models/yolo11n.pt",
+  "weights": "models/pothole_detector.pt",
+  "model_version": "detector-20261215T081946Z",
+  "versioned_weights": "models/versions/detector-20261215T081946Z/pothole_detector.pt",
+  "data": "/Users/muhammedfaheem/Desktop/AI_DS/Feature engineering appplied ds /dataset/processed/rdd2022_india/data.yaml",
+  "epochs_requested": 10,
+  "training_fraction": 0.25,
+  "image_size": 320,
+  "device": "cpu",
+  "training_run_dir": "/Users/muhammedfaheem/Desktop/AI_DS/Feature engineering appplied ds /runs/detect/runs/detect/roadguard_10ep_25pct",
+  "metrics": {
+    "map50": 0.1004177372920201,
+    "map50_95": 0.03561644058218119,
+    "precision": 0.2290097549489453,
+    "recall": 0.11071428571428571,
+    "fps_sample": 64.40133566336756,
+    "fps_images": 64.0
+  },
+  "caveat": "A short CPU run is a pipeline baseline; it is not a production-quality detector benchmark."
+}

@@ -1,0 +1,26 @@
+{
+  "feature_columns": [
+    "pothole_count",
+    "total_area_fraction",
+    "largest_area_fraction",
+    "mean_area_fraction",
+    "severity_norm",
+    "traffic_risk",
+    "weather_risk",
+    "infrastructure_risk"
+  ],
+  "model_name": "hist_gradient_boosting",
+  "model_version": "priority-20261215T075303Z",
+  "seed": 42,
+  "training_rows": 1069,
+  "metadata_source": "simulated",
+  "label_source": "illustrative weighted baseline; not engineering-reviewed outcomes",
+  "metrics": {
+    "rmse": 1.354280825318127,
+    "mae": 1.032071856105796,
+    "r2": 0.9930688332051604,
+    "ndcg_at_5": 0.9992188132052657,
+    "ndcg_at_10": 0.9998837157345049
+  },
+  "validation_best_model": "hist_gradient_boosting"
+}

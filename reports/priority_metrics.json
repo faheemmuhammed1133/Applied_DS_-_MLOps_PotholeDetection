@@ -1,0 +1,25 @@
+{
+  "selected_model": "hist_gradient_boosting",
+  "selected_feature_set": "combined",
+  "train_positive_images": 1069,
+  "validation_positive_images": 317,
+  "test_positive_images": 144,
+  "metrics": {
+    "rmse": 1.354280825318127,
+    "mae": 1.032071856105796,
+    "r2": 0.9930688332051604,
+    "ndcg_at_5": 0.9992188132052657,
+    "ndcg_at_10": 0.9998837157345049
+  },
+  "feature_explanation": {
+    "permutation_importance": "reports/feature_importance.csv",
+    "chart": "reports/feature_importance.png",
+    "importance_rank_stability_spearman": 1.0,
+    "shap_status": "ok"
+  },
+  "model_path": "models/priority_model.pkl",
+  "model_metadata": "models/priority_model_metadata.json",
+  "versioned_model": "models/versions/priority-20261215T075303Z/priority_model.pkl",
+  "comparison_table": "reports/model_comparison.csv",
+  "target_caveat": "Metrics measure agreement with synthetic baseline scores, not actual repair outcomes."
+}

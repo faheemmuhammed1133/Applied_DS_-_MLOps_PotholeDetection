@@ -1,0 +1,35 @@
+# Local environment and editor files
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+
+# Dataset and generated artifacts
+dataset/raw/
+dataset/processed/
+models/*.pt
+models/*.pkl
+models/*.onnx
+models/versions/
+database/*.db
+mlruns/
+mlartifacts/
+runs/
+dataset/uploads/
+reports/*.png
+reports/*.csv
+reports/*.json
+!reports/feature_importance.png
+!reports/model_comparison.csv
+!reports/feature_importance.csv
+!reports/detection_metrics.json
+!reports/priority_metrics.json
+
+# Local secrets
+.env
+.env.*
+!.env.example

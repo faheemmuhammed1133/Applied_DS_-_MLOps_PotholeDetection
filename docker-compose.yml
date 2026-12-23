@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      ROADGUARD_DB: /app/database/roadguard.db
+      ROADGUARD_FEATURE_TABLE: /app/dataset/processed/priority_features.csv
+      ROADGUARD_DETECTOR: /app/models/pothole_detector.pt
+      ROADGUARD_PRIORITY_MODEL: /app/models/priority_model.pkl
+      MPLCONFIGDIR: /tmp/matplotlib
+      YOLO_CONFIG_DIR: /tmp/ultralytics
+    volumes:
+      - ./database:/app/database
+      - ./dataset/processed:/app/dataset/processed:ro
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ui:
+    build: .
+    command: streamlit run ui/app.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      ROADGUARD_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
